@@ -1535,7 +1535,7 @@ async function iniciar() {
     textos: T, idioma: document.documentElement.lang, esViejo,
     vista: E.prefs.vista, capa: E.prefs.capa,
     alVista: (vista) => guardarPref({ vista }), alCapa: (capa) => guardarPref({ capa }),
-    alPulsar: (icao) => conEspera(() => seleccionar(icao, false)),
+    alPulsar: (icao) => { if (E.aviones.has(icao)) conEspera(() => seleccionar(icao, false)); },
     alUbicar: (lat, lon) => {
       fijarCasa([lat, lon]);
       $("b-inicio").classList.remove("activo");

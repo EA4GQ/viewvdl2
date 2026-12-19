@@ -444,12 +444,17 @@ export class Mapa {
     for (const ds of grupos.values()) {
       const d = ds[0];
       const txt = ((ds.find((e) => e.aeropuertos) || {}).aeropuertos || d.id).split(" ")[0];
-      L.marker([d.lat, d.lon], { pane: "estaciones", interactive: false, keyboard: false, icon: L.divIcon({
+      // como un avion: se elige pulsando el triangulo y, elegida, lleva el anillo rojo
+      const sel = ds.find((e) => e.id === this.sel);
+      const id = (sel || d).id;
+      const anillo = sel ? '<circle cx="0" cy="-2" r="13" fill="none" stroke="#e74c3c" stroke-width="3"/>' : "";
+      L.marker([d.lat, d.lon], { pane: "estaciones", keyboard: false, zIndexOffset: sel ? 1000 : 0, icon: L.divIcon({
         className: "", iconSize: [0, 0],
-        html: '<svg width="20" height="24" viewBox="-10 -16 20 24" style="position:absolute;left:-10px;top:-16px">' +
-          '<line x1="0" y1="-9" x2="0" y2="-15" stroke="#8e44ad" stroke-width="2"/>' +
+        html: '<svg width="32" height="32" viewBox="-16 -18 32 32" style="position:absolute;left:-16px;top:-18px;cursor:pointer">' +
+          anillo + '<line x1="0" y1="-9" x2="0" y2="-15" stroke="#8e44ad" stroke-width="2"/>' +
           '<polygon points="0,-9 -7,5 7,5" fill="#8e44ad" stroke="#fff"/></svg>' +
-          '<span class="estacion-et">' + esc(txt) + "</span>" }) }).addTo(this.grupoEstaciones);
+          '<span class="estacion-et">' + esc(txt) + "</span>" }) })
+        .on("click", () => this.op.alPulsar(id)).addTo(this.grupoEstaciones);
     }
   }
 }
