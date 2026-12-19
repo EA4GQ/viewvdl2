@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>viewvdl2</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra de herramientas -->
+  <header id="barra" class="barra">
+    <span class="grupo" id="modos">
+      <button class="ico modo activo" data-modo="mover" data-icono="mover" data-ayuda="ay.mover"></button>
+      <button class="ico modo" data-modo="acercar" data-icono="lupa+" data-ayuda="ay.acercar"></button>
+      <button class="ico modo" data-modo="alejar" data-icono="lupa-" data-ayuda="ay.alejar"></button>
+    </span>
+    <span class="sep"></span>
+    <span class="grupo">
+      <button class="ico" id="b-zoom-mas" data-icono="mas" data-ayuda="ay.zoom_mas"></button>
+      <button class="ico" id="b-zoom-menos" data-icono="menos" data-ayuda="ay.zoom_menos"></button>
+      <button class="ico" id="b-oeste" data-icono="izq" data-ayuda="ay.oeste"></button>
+      <button class="ico" id="b-norte" data-icono="arriba" data-ayuda="ay.norte"></button>
+      <button class="ico" id="b-sur" data-icono="abajo" data-ayuda="ay.sur"></button>
+      <button class="ico" id="b-este" data-icono="der" data-ayuda="ay.este"></button>
+      <button class="ico" id="b-ajustar" data-icono="ajustar" data-ayuda="ay.ajustar"></button>
+      <button class="ico" id="b-inicio" data-icono="inicio" data-ayuda="ay.inicio"></button>
+    </span>
+    <span class="sep"></span>
+    <label><span data-t="barra.mapa"></span>
+      <select id="capa" data-ayuda="ay.capa">
+        <option value="propio" data-t="mapa.propio"></option>
+        <option value="osm" data-t="mapa.osm"></option>
+        <option value="topo" data-t="mapa.topo"></option>
+      </select>
+    </label>
+    <label data-ayuda="ay.rastros"><input type="checkbox" id="ver-rastros" checked> <span data-t="barra.rastros"></span></label>
+    <label data-ayuda="ay.etiquetas"><input type="checkbox" id="ver-etiquetas" checked> <span data-t="barra.etiquetas"></span></label>
+    <label data-ayuda="ay.activos"><input type="checkbox" id="solo-activos"> <span data-t="barra.activos"></span></label>
+    <span class="hueco"></span>
+    <span class="idiomas" data-ayuda="ay.idioma">
+      <button class="idioma" data-idioma="es"><img src="banderas/es.svg" alt="">ES</button>
+      <button class="idioma" data-idioma="en"><img src="banderas/gb.svg" alt="">EN</button>
+    </span>
+    <button id="b-fuente" class="idioma rueda" data-icono="rueda" data-ayuda="ay.fuente"></button>
+    <button id="b-salir" class="salir" data-t="barra.salir" data-ayuda="ay.salir"></button>
+  </header>
+
+  <!-- Reproduccion de una grabacion -->
+  <div id="barra-repro" class="barra barra-repro oculto">
+    <strong data-t="repro.titulo"></strong>
+    <button class="ico" id="r-inicio" data-icono="rep_inicio" data-ayuda="ay.r_inicio"></button>
+    <button class="ico" id="r-play" data-icono="play" data-ayuda="ay.r_play"></button>
+    <button class="ico" id="r-parar" data-icono="parar" data-ayuda="ay.r_parar"></button>
+    <button class="ico" id="r-final" data-icono="rep_final" data-ayuda="ay.r_final"></button>
+    <input id="r-escala" type="range" min="0" max="1000" value="0" data-ayuda="ay.r_escala">
+    <select id="r-velocidad" data-ayuda="ay.r_velocidad"></select>
+    <span id="r-tiempo" class="mono">--:--:-- / --:--:--</span>
+  </div>
+
+  <main id="cuerpo">
+    <!-- Zona superior: mapa | aeronaves -->
+    <section id="zona-sup">
+      <div id="zona-mapa">
+        <div id="mapa"></div>
+        <div id="panel-rx" class="panel-rx oculto">
+          <div class="rx-cab">
+            <strong id="rx-titulo"></strong>
+            <span id="rx-mini" class="rx-mini oculto"></span>
+            <span class="hueco"></span>
+            <button id="rx-plegar" class="mini" data-ayuda="ay.rx_plegar">–</button>
+          </div>
+          <div id="rx-cuerpo">
+            <div class="rx-fila">
+              <span data-t="rx.region"></span>
+              <span id="rx-region" class="regiones"></span>
+            </div>
+            <div id="rx-rejilla" class="rx-rejilla"></div>
+            <div id="rx-ganancia" class="rx-ganancia"></div>
+            <div class="rx-pie">
+              <span id="rx-estado" class="rx-estado"></span>
+              <button id="rx-aplicar" class="negrita" data-t="rx.aplicar" data-ayuda="ay.rx_aplicar"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sep-v" data-sep="aviones"></div>
+      <div id="zona-aviones">
+        <div class="titulo" data-t="aviones.titulo"></div>
+        <div class="tabla-scroll" id="aviones-scroll">
+          <table id="tabla-aviones" class="tabla">
+            <thead><tr>
+              <th data-col="reg" data-t="aviones.matricula"></th><th data-col="vuelo" data-t="aviones.vuelo"></th>
+              <th data-col="aerolinea" data-t="aviones.aerolinea"></th><th data-col="nivel" data-t="aviones.nivel"></th>
+              <th data-col="fuente" data-t="aviones.fuente"></th><th data-col="hora" data-t="aviones.deteccion"></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="sep-h" data-sep="ficha"></div>
+        <pre id="ficha" class="ficha"></pre>
+      </div>
+    </section>
+
+    <div class="sep-h" data-sep="analisis"></div>
+
+    <!-- Zona central: analisis de tramas (como Wireshark) -->
+    <section id="zona-analisis">
+      <div id="caja-tramas" class="caja">
+        <div class="titulo" data-t="tramas.titulo"></div>
+        <div class="tabla-scroll" id="tramas-scroll">
+          <table id="tabla-tramas" class="tabla tramas">
+            <thead><tr>
+              <th data-col="n">N.</th><th data-col="hora" data-t="tramas.hora"></th><th data-col="freq" data-t="tramas.frec"></th>
+              <th data-col="origen" data-t="tramas.origen"></th><th data-col="destino" data-t="tramas.destino"></th>
+              <th data-col="proto" data-t="tramas.protocolo"></th><th data-col="long" data-t="tramas.oct"></th><th data-col="info">Info</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sep-v" data-sep="tramas"></div>
+      <div id="caja-arbol" class="caja">
+        <div class="titulo" id="arbol-titulo"></div>
+        <div id="arbol" class="arbol"></div>
+      </div>
+      <div class="sep-v" data-sep="hex"></div>
+      <div id="caja-hex" class="caja">
+        <div class="titulo" id="hex-titulo"></div>
+        <div id="hex" class="hex"></div>
+      </div>
+    </section>
+
+    <div class="sep-h" data-sep="mensajes"></div>
+
+    <!-- Zona inferior: mensajes en lenguaje natural -->
+    <section id="zona-mensajes">
+      <div class="cab-mensajes">
+        <strong id="mensajes-titulo"></strong>
+        <span class="leyenda" data-t="mensajes.leyenda"></span>
+        <span class="hueco"></span>
+        <label data-ayuda="ay.analisis"><input type="checkbox" id="ver-analisis" checked> <span data-t="mensajes.analisis"></span></label>
+        <label data-ayuda="ay.control"><input type="checkbox" id="ver-control"> <span data-t="mensajes.control"></span></label>
+        <label data-ayuda="ay.completo"><input type="checkbox" id="ver-completo"> <span data-t="mensajes.completo"></span></label>
+        <button id="b-continuar" class="continuar" disabled data-ayuda="ay.continuar"></button>
+      </div>
+      <div id="mensajes" class="mensajes"></div>
+    </section>
+  </main>
+
+  <footer id="estado" class="barra-estado"></footer>
+
+  <div id="ayuda" class="ayuda oculto"></div>
+  <div id="menu" class="menu oculto"></div>
+
+  <dialog id="dlg-confirmar">
+    <p id="confirmar-texto"></p>
+    <div class="fila-botones derecha">
+      <button id="confirmar-si" data-t="comun.si"></button>
+      <button id="confirmar-no" data-t="comun.no"></button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-fuente">
+    <div class="fila-titulo">
+      <h2 data-t="fuente.titulo"></h2>
+      <span class="hueco"></span>
+      <span class="ico-titulo rueda" data-icono="rueda" aria-hidden="true"></span>
+    </div>
+    <div class="fila-botones">
+      <h3 data-t="fuente.directo"></h3>
+      <span class="ico-titulo grande" data-icono="radio" aria-hidden="true"></span>
+    </div>
+    <div class="fila-botones fila-receptores">
+      <button data-rx="sdrplay" data-ayuda="ay.fuente_rx">SDRplay RSP</button>
+      <button data-rx="rtlsdr" data-ayuda="ay.fuente_rx">RTL-SDR</button>
+      <label><input type="checkbox" id="fuente-grabar"> <span data-t="fuente.grabar"></span></label>
+    </div>
+    <h3 class="seccion" data-t="fuente.udp"></h3>
+    <div class="fila-botones">
+      <input id="fuente-puerto" type="number" min="1" max="65535" value="5555">
+      <button id="fuente-udp" data-t="fuente.escuchar" data-ayuda="ay.fuente_udp"></button>
+    </div>
+    <div class="fila-botones seccion">
+      <h3 data-t="fuente.grabaciones"></h3>
+      <button class="ico grande" id="fuente-carpeta" data-icono="abrir" data-ayuda="ay.fuente_carpeta"></button>
+    </div>
+    <div class="explorador">
+      <div class="exp-ruta"><button id="exp-subir" class="mini" data-ayuda="ay.exp_subir">⬆</button><span id="exp-ruta" class="mono"></span></div>
+      <ul id="lista-grabaciones" class="lista-grabaciones"></ul>
+    </div>
+    <p id="fuente-error" class="error"></p>
+    <div class="fila-botones">
+      <button id="fuente-accion" class="negrita"></button>
+      <span class="hueco"></span>
+      <button id="fuente-cerrar" data-t="comun.cerrar"></button>
+    </div>
+  </dialog>
+
+  <!-- Aviso legal: sale solo la primera vez, antes de que se elija idioma, asi que va en los dos -->
+  <dialog id="aviso">
+    <div class="aviso-columnas">
+      <div lang="es">
+        <h2>Aviso legal</h2>
+        <p>viewvdl2 tiene <b>fines exclusivamente educativos</b>: aprender cómo funciona VDL Modo 2 y analizar tramas. No debe usarse para la navegación aérea ni para ningún uso operacional; la información que muestra puede ser incompleta o errónea.</p>
+        <p>En muchos países la interceptación de comunicaciones no destinadas al público general y la divulgación de su contenido están restringidas o prohibidas. <b>No publique ni comparta lo que reciba, tampoco las grabaciones.</b> <b>El usuario es el único responsable de cumplir con la normativa de su país y del uso del programa.</b></p>
+        <p>El programa se distribuye «tal cual», sin garantía (GNU GPL v3, secciones 15 y 16). Los autores no se hacen responsables del contenido recibido que se publique o comparta, ni de los daños producidos por el uso o la instalación del programa o de los programas de terceros necesarios para la recepción. Al usar el programa acepta estas condiciones. Texto completo en LEGAL_NOTICE.md.</p>
+      </div>
+      <div lang="en">
+        <h2>Legal notice</h2>
+        <p>viewvdl2 is intended <b>solely for educational purposes</b>: learning how VDL Mode 2 works and analysing frames. It must not be used for air navigation or for any operational purpose; the information it displays may be incomplete or wrong.</p>
+        <p>In many countries, intercepting communications not intended for the general public and disclosing their content is restricted or prohibited. <b>Do not publish or share what you receive, including recordings.</b> <b>The user is solely responsible for complying with the laws of their country and for the use of the program.</b></p>
+        <p>The program is provided "as is", without warranty (GNU GPL v3, sections 15 and 16). The authors accept no responsibility for any received content that is published or shared, nor for any damage caused by the use or installation of the program or of the third-party software needed for reception. By using the program you accept these terms. Full text in LEGAL_NOTICE.md.</p>
+      </div>
+    </div>
+    <div class="fila-botones derecha"><button id="aceptar">Entendido · I understand</button></div>
+  </dialog>
+
+  <div id="fin" class="fin oculto"><div><h2 data-t="fin.titulo"></h2><p data-t="fin.texto"></p></div></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+<!-- reloj de arena mientras la pagina trabaja (app.js ocupado()) -->
+<div id="reloj" hidden></div>
+</body>
+</html>

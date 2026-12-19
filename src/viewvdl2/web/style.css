@@ -1,0 +1,282 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Aspecto: ventana de escritorio clara, paneles con separadores arrastrables,
+   panel de mensajes oscuro como la terminal. */
+:root {
+  --fondo: #d9d9d9; --panel: #ffffff; --barra: #e8e8e8; --texto: #1d1d1d; --tenue: #555;
+  --borde: #a8a8a8; --sel: #3875d7; --sel-claro: #cfe0f7;
+  --mono: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "DejaVu Sans", system-ui, sans-serif;
+  /* colores de la lista de tramas (como las reglas de color de Wireshark) */
+  --t-cpdlc: #fff2b8; --t-cm: #f6dcf6; --t-acars: #e2f4d4; --t-red: #dfe9f8;
+  --t-xid: #dff3f1; --t-control: #efefef; --t-error: #ffd6d6;
+  --hueco-barra: 16px;      /* altura de una barra de desplazamiento superpuesta */
+}
+* { box-sizing: border-box; }
+/* mismo azul en las casillas y botones de opcion de todos los navegadores (el de Firefox, igual que la rueda) */
+input[type=checkbox], input[type=radio] { accent-color: #0060df; }
+html, body { height: 100%; margin: 0; }
+body { font: 13px/1.35 var(--sans); color: var(--texto); background: var(--fondo); display: flex; flex-direction: column; overflow: hidden; }
+button, select, input { font: inherit; color: inherit; }
+button {
+  background: linear-gradient(#fafafa, #e3e3e3); border: 1px solid #9a9a9a; border-radius: 3px;
+  padding: 2px 9px; cursor: pointer;
+}
+button:hover:not(:disabled) { background: linear-gradient(#ffffff, #ececec); border-color: #6f6f6f; }
+button:disabled { color: #9a9a9a; cursor: default; }
+button.mini { padding: 0 6px; font-size: 11px; line-height: 16px; }
+button.negrita { font-weight: bold; }
+select { background: #fff; border: 1px solid #9a9a9a; border-radius: 2px; padding: 1px 3px; }
+.oculto { display: none !important; }
+.hueco { flex: 1; }
+.tenue { color: var(--tenue); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.error { color: #c0392b; min-height: 1.2em; }
+
+/* ---- barras */
+.barra { display: flex; align-items: center; gap: 4px; padding: 3px 6px; background: var(--barra); border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.barra label { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; }
+.barra .grupo { display: inline-flex; gap: 2px; }
+.barra .sep { width: 1px; align-self: stretch; background: #b5b5b5; margin: 2px 6px; }
+button.ico { width: 34px; height: 32px; padding: 3px; display: inline-flex; align-items: center; justify-content: center; }
+button.ico svg { width: 24px; height: 24px; }
+button.ico:disabled svg { opacity: .35; }
+button.ico.activo { background: #bcd6f0; border-color: #5b8fc9; box-shadow: inset 0 1px 3px #0003; }
+button.salir { background: #c0392b; color: #fff; border-color: #922b21; font-weight: bold; padding: 4px 14px; margin-left: 6px; }
+button.salir:hover:not(:disabled) { background: #e74c3c; }
+.barra-repro { gap: 3px; }
+.barra-repro button.ico { height: 28px; }
+.barra-repro input[type=range] { flex: 1; margin: 0 8px; }
+.barra-estado { padding: 2px 8px; border-top: 1px solid var(--borde); background: var(--barra); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- zonas y separadores */
+#cuerpo { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#zona-sup { flex: 1 1 auto; display: flex; min-height: 150px; }
+#zona-analisis { flex: 0 0 auto; height: 250px; display: flex; min-height: 90px; background: var(--fondo); }
+#zona-mensajes { flex: 0 0 auto; height: 200px; display: flex; flex-direction: column; min-height: 70px; }
+#zona-mapa { position: relative; flex: 1; min-width: 300px; }
+#mapa { position: absolute; inset: 0; background: #cfd8dc; }
+#zona-aviones { flex: 0 0 auto; width: 460px; min-width: 260px; display: flex; flex-direction: column; background: var(--fondo); padding: 2px 4px 4px; }
+#zona-aviones .sep-h { margin: 3px 0; }
+.idiomas { display: inline-flex; gap: 2px; margin-left: 6px; }
+button.idioma { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; }
+button.idioma img { width: 20px; height: 14px; box-shadow: 0 0 0 1px #0003; }
+button.idioma.rueda { padding: 2px 6px; margin-left: 4px; }
+button.idioma.rueda svg { width: 20px; height: 20px; }
+/* azul de las casillas de verificacion de la barra superior, para que la rueda destaque */
+/* solo el contorno, con trazo grueso y algo mas grande para que se perfile bien */
+button.idioma.rueda svg { width: 22px; height: 22px; }
+button.idioma.rueda svg path, button.idioma.rueda svg circle { fill: none; stroke: #0060df; stroke-width: 1.5; }
+button.idioma.rueda:hover svg path, button.idioma.rueda:hover svg circle { stroke: #0250bb; }
+button.idioma.activo { background: #bcd6f0; border-color: #5b8fc9; box-shadow: inset 0 1px 3px #0003; font-weight: bold; }
+dialog .fila-botones h3 { margin: 12px 0 4px; }
+.sep-h { flex: 0 0 6px; cursor: row-resize; background: linear-gradient(#ececec, #c8c8c8); border-top: 1px solid #f6f6f6; border-bottom: 1px solid #9f9f9f; }
+.sep-v { flex: 0 0 5px; cursor: col-resize; background: #c8c8c8; border-left: 1px solid #ececec; border-right: 1px solid #9f9f9f; }
+.sep-h:hover, .sep-v:hover, .arrastrando { background: #9fbfe6 !important; }
+.caja { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 2px 0 0; }
+#caja-tramas { flex: 0 0 auto; width: 520px; min-width: 200px; padding-left: 4px; }
+#caja-arbol { flex: 1; min-width: 180px; }
+#caja-hex { flex: 0 0 auto; width: 560px; min-width: 160px; padding-right: 2px; }
+.titulo { font-weight: bold; padding: 1px 4px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+#zona-aviones > .titulo { font-size: 13px; }
+
+/* ---- tablas */
+/* overflow-anchor: la propia pagina decide la posicion (seguir el final o quedarse donde el usuario
+   subio); el ajuste automatico del navegador al cambiar las filas frenaba la rueda en directo */
+.tabla-scroll { flex: 1; overflow: auto; overflow-anchor: none; background: var(--panel); border: 1px solid var(--borde); min-height: 0; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th {
+  position: sticky; top: 0; z-index: 1; text-align: left; font-weight: bold; white-space: nowrap; cursor: pointer;
+  background: linear-gradient(#fbfbfb, #e6e6e6); border-right: 1px solid #c8c8c8; border-bottom: 1px solid #b0b0b0; padding: 2px 6px;
+}
+.tabla td { padding: 1px 6px; white-space: nowrap; }
+.tabla tbody { cursor: default; }     /* en el cuerpo y no en cada fila: ver html.ocupado */
+.tabla tr.sel td { background: var(--sel) !important; color: #fff; }
+.tabla tr.viejo td { color: #8a8a8a; }
+.tabla img.bandera { width: 20px; height: 14px; vertical-align: -2px; margin-right: 5px; box-shadow: 0 0 0 1px #0002; }
+#tabla-aviones td { height: 22px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.icono-tierra { color: #8e44ad; margin-right: 6px; }
+.tramas { font: 11px/1.25 var(--mono); table-layout: fixed; }
+.tramas td, .tramas th { overflow: hidden; text-overflow: ellipsis; }
+.tramas tr.hueco td { padding: 0; border: 0; background: none !important; }
+.tramas th { font: bold 11px var(--sans); }
+.tramas td:nth-child(7) { text-align: right; }
+.tramas tr.cpdlc td { background: var(--t-cpdlc); }
+.tramas tr.cm td { background: var(--t-cm); }
+.tramas tr.acars td { background: var(--t-acars); }
+.tramas tr.red td { background: var(--t-red); }
+.tramas tr.xid td { background: var(--t-xid); }
+.tramas tr.control td { background: var(--t-control); }
+.tramas tr.error td { background: var(--t-error); }
+.ficha { margin: 0; height: calc(12 * 1.35em + 16px); min-height: 50px; flex: 0 0 auto; padding: 6px; font: 12px/1.35 var(--mono); background: var(--fondo); border: 2px groove #f0f0f0; overflow: auto; white-space: pre; }
+
+/* ---- arbol de protocolos */
+.arbol { flex: 1; overflow: auto; background: var(--panel); border: 1px solid var(--borde); font: 12px/18px var(--sans); white-space: nowrap; }
+.arbol .nodo { padding-right: 8px; cursor: default; }
+.arbol .nodo .flecha { display: inline-block; width: 16px; text-align: center; color: #333; cursor: pointer; font-size: 10px; }
+.arbol .nodo.capa { font-weight: bold; }
+.arbol .nodo.nota { color: #8a5a00; }
+.arbol .nodo.sel { background: var(--sel); color: #fff; }
+.arbol .nodo.sel .flecha { color: #fff; }
+.arbol .vacio { padding: 6px; color: var(--tenue); white-space: normal; }
+
+/* ---- octetos */
+.hex { flex: 1; overflow: auto; background: #fbfbf8; border: 1px solid var(--borde); padding: 2px 4px; font: 12px/18px var(--mono); white-space: pre; color: #202020; cursor: default; }
+.hex .off { color: #8a8a8a; }
+.hex .o.capa { background: #e3ecf8; }
+.hex .o.marca { background: #3875d7; color: #fff; }
+.hex .aviso { white-space: pre-wrap; font: 12px/1.4 var(--sans); color: #6a6a6a; padding: 4px; }
+
+/* ---- hueco bajo la barra de desplazamiento horizontal
+   En Firefox para Linux (y en otros navegadores con barras superpuestas) la barra horizontal se
+   dibuja encima del contenido y tapaba la ultima linea aunque el panel estuviera desplazado hasta
+   el final. Se reserva al final de cada panel desplazable un hueco de la altura de la barra. */
+.tabla-scroll, .arbol, .hex, .mensajes, .ficha { scroll-padding-bottom: var(--hueco-barra); }
+.tabla-scroll::after, .arbol::after, .hex::after, .mensajes::after, .ficha::after {
+  content: ""; display: block; height: var(--hueco-barra);
+}
+
+/* ---- mensajes (colores de terminal) */
+.cab-mensajes { display: flex; align-items: center; gap: 8px; padding: 2px 6px; white-space: nowrap; }
+.cab-mensajes strong { font-size: 13.5px; }
+.leyenda { color: #555; font-size: 11px; margin-left: 8px; overflow: hidden; text-overflow: ellipsis; }
+.cab-mensajes label { display: inline-flex; align-items: center; gap: 3px; }
+button.continuar { min-width: 200px; }
+button.continuar.activo { background: #c0392b; color: #fff; border-color: #922b21; }
+button.continuar.activo:hover { background: #e74c3c; }
+.mensajes { flex: 1; overflow: auto; background: #1c1c1c; color: #d0d0d0; padding: 4px 6px; font: 12px/1.3 var(--mono); white-space: pre; min-height: 0; }
+.mensajes { cursor: text; }          /* en el panel y no en cada mensaje: ver html.ocupado */
+/* Con miles de mensajes, el navegador no compone ni dibuja los que estan fuera de la vista
+   (repintar el panel con 15 000 pasaba de 5,6 s a 1,3 s en Chrome). Al rehacer el panel, app.js
+   marca los ultimos con .ult para que se dibujen con su alto real: si no, al bajar al final
+   crecerian al aparecer y el panel dejaria de estar abajo del todo. (Una regla :nth-last-child
+   hacia lo mismo, pero obligaba a revisar todo el panel con cada mensaje nuevo: 34 ms cada uno.)
+   Los que llegan despues se dibujan al aparecer abajo y el navegador recuerda su alto. */
+.mensajes .msg { content-visibility: auto; contain-intrinsic-size: auto 90px; }
+.mensajes .msg.ult { content-visibility: visible; }
+.mensajes .msg.sel { background: #2f3d55; }
+.mensajes .relleno { display: block; }
+.a-b { font-weight: bold; } .a-d { color: #7a7a7a; }
+.a-90 { color: #8a8a8a; } .a-91 { color: #ff6b6b; } .a-92 { color: #5fd75f; } .a-93 { color: #ffd75f; }
+.a-94 { color: #7aa7ff; } .a-95 { color: #ff7bff; } .a-96 { color: #5fd7ff; } .a-97 { color: #ffffff; }
+
+/* ---- panel del receptor (sobre el mapa, arriba a la izquierda) */
+.panel-rx {
+  position: absolute; top: 8px; left: 8px; z-index: 1000; background: #f4f6f7; border: 1px solid #333;
+  padding: 4px 6px; font-size: 11.5px; box-shadow: 0 1px 4px #0004; cursor: default;
+  /* todo el panel un 15 % mayor (letras, LED, botones y casillas en la misma proporcion) para que
+     se lea mejor; si estorba en el mapa se puede plegar con su boton */
+  zoom: 1.15;
+}
+.rx-cab { display: flex; align-items: center; gap: 6px; }
+.rx-cab strong { font-size: 12px; }
+.rx-mini { display: inline-flex; gap: 2px; margin-left: 6px; }
+.rx-mini .led { width: 10px; height: 10px; }
+.rx-fila { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.rx-fila select { font-size: 11.5px; width: 150px; }
+.regiones { display: inline-flex; gap: 2px; }
+.regiones button { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; font-size: 11px; line-height: 18px; }
+.regiones button img, .regiones button svg { width: 18px; height: 12px; box-shadow: 0 0 0 1px #0003; }
+.regiones button svg { box-shadow: none; height: 14px; width: 14px; }
+.regiones button.activo { background: #bcd6f0; border-color: #5b8fc9; box-shadow: inset 0 1px 2px #0003; font-weight: bold; }
+.rx-rejilla { display: grid; grid-template-columns: repeat(3, auto); gap: 2px 8px; margin: 5px 0 3px; align-items: center; }
+.rx-celda { display: inline-flex; align-items: center; gap: 4px; }
+.rx-celda.csc { grid-column: 1 / span 3; }
+.rx-celda button { font: 12px var(--mono); width: 74px; padding: 0 4px; }
+/* Frecuencia desactivada: en rojo (la escuchada, como siempre) */
+.rx-celda button { color: #c0392b; }
+.rx-celda button.marcado { background: #bcd6f0; border-color: #5b8fc9; box-shadow: inset 0 1px 2px #0003; color: #000; }
+.rx-celda .csc-txt { color: #5b2c6f; font-weight: bold; font-size: 10.5px; }
+.rx-otra { font-size: 11px; margin-left: 15px; }
+.led { width: 12px; height: 12px; display: inline-block; border: 1px solid #2c3333; background: #4d5656; }
+.led.verde { background: #1fa33a; border-color: #0e5a1e; }
+.led.destello { background: #8dff7a; border-color: #1fa33a; }
+.led.rojo { background: #d63a2a; border-color: #7b1a12; }
+.rx-ganancia { display: flex; flex-direction: column; gap: 2px; }
+.rx-ganancia .rx-fila { margin-top: 0; }
+.rx-ganancia input[type=number] { width: 52px; font-size: 11.5px; }
+.rx-ganancia label { display: inline-flex; align-items: center; gap: 2px; }
+.rx-pie { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.rx-estado { flex: 1; max-width: 220px; white-space: normal; font-size: 11px; }
+.rx-estado.ok { color: #1e8449; } .rx-estado.aviso { color: #b9770e; } .rx-estado.error { color: #c0392b; }
+#rx-aplicar.pendiente { background: #f39c12; border-color: #b9770e; }
+
+/* ---- mapa: aviones, etiquetas, estaciones, escala, goma */
+.icono-avion { overflow: visible; }
+.etiqueta-avion .caja-et {
+  position: absolute; left: 16px; top: -16px; background: #fdfefe; border: 1px solid; padding: 0 3px 1px 2px; white-space: nowrap;
+  font: 8pt/1.25 var(--sans); color: #1b2631; cursor: pointer;
+}
+.etiqueta-avion .caja-et.viejo { background: #e5e8e8; }
+.etiqueta-avion .caja-et b { font-size: 9pt; color: #000; }
+.etiqueta-avion .caja-et img { width: 20px; height: 13px; vertical-align: -2px; margin-right: 4px; }
+.estacion-et { font: 8pt var(--sans); color: #4a235a; white-space: nowrap; position: absolute; left: 10px; top: -4px; }
+.etiqueta-pais span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; font: italic 8pt var(--sans); color: #6d6875; }
+.escala { background: #ffffff; padding: 1px 5px 3px; font: 8pt var(--sans); }
+.escala .barra-esc { height: 6px; border: 2px solid #000; border-top: 0; margin-top: 1px; }
+.goma { position: absolute; border: 2px dashed #c0392b; pointer-events: none; z-index: 900; }
+.leaflet-container { font: 12px var(--sans); }
+.leaflet-container.modo-acercar, .leaflet-container.modo-alejar, .leaflet-container.modo-ubicar,
+.leaflet-container.modo-ubicar .leaflet-interactive { cursor: crosshair; }
+.dist-et { position: absolute; left: 0; top: 17px; transform: translateX(-50%); white-space: nowrap;
+  background: #fff; border: 1px solid #1f4e8c; border-radius: 3px; padding: 0 4px; font: bold 8.5pt sans-serif;
+  color: #1f4e8c; box-shadow: 0 1px 2px #0004; pointer-events: none; }
+
+/* ---- ayuda emergente (tooltip), menus y dialogos */
+.ayuda { position: fixed; z-index: 5000; background: #ffffe0; border: 1px solid #000; padding: 2px 5px; font: 12px var(--sans); max-width: 420px; white-space: normal; pointer-events: none; box-shadow: 1px 1px 3px #0003; }
+.menu { position: fixed; z-index: 5000; background: #fff; border: 1px solid #777; box-shadow: 2px 2px 6px #0004; padding: 2px 0; }
+.menu div { padding: 3px 18px; cursor: default; }
+.menu div:hover { background: var(--sel); color: #fff; }
+dialog { border: 1px solid #777; border-radius: 4px; padding: 14px 18px; max-width: 640px; box-shadow: 0 4px 20px #0005; }
+dialog h2 { margin: 0 0 8px; font-size: 16px; }
+dialog h3 { margin: 12px 0 4px; font-size: 13px; }
+dialog#aviso { max-width: 900px; }
+.aviso-columnas { display: flex; gap: 26px; }
+.aviso-columnas > div { flex: 1; min-width: 0; }
+.aviso-columnas > div + div { border-left: 1px solid var(--borde); padding-left: 26px; }
+@media (max-width: 760px) { .aviso-columnas { flex-direction: column; gap: 10px; }
+  .aviso-columnas > div + div { border-left: none; padding-left: 0; border-top: 1px solid var(--borde); } }
+.fila-botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fila-botones.derecha { justify-content: flex-end; margin-top: 10px; }
+/* iconos decorativos del cuadro de fuente: rueda junto al titulo y radio junto a "en directo"
+   (mismo tamano que el boton de la carpeta, para que queden alineados a la derecha) */
+.fila-titulo { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fila-titulo h2 { margin: 0; }
+.ico-titulo { width: 34px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+.ico-titulo svg { width: 24px; height: 24px; }
+.ico-titulo.rueda svg path, .ico-titulo.rueda svg circle { fill: none; stroke: #0060df; stroke-width: 1.5; }
+/* radio y carpeta: junto a su texto y algo mayores */
+.ico-titulo.grande { width: 38px; height: 34px; margin-top: 6px; }
+.ico-titulo.grande svg { width: 32px; height: 32px; }
+dialog button.ico.grande { width: 40px; height: 36px; margin-top: 6px; }
+dialog button.ico.grande svg { width: 30px; height: 30px; }
+.fila-receptores { margin-top: 10px; }   /* separa los receptores de la radio */
+.explorador { border: 1px solid var(--borde); background: #fff; }
+.exp-ruta { display: flex; align-items: center; gap: 6px; padding: 3px 6px; background: var(--barra); border-bottom: 1px solid var(--borde); overflow: hidden; white-space: nowrap; }
+.exp-ruta span { overflow: hidden; text-overflow: ellipsis; }
+.lista-grabaciones li.carpeta span:first-child::before { content: "📁 "; }
+.lista-grabaciones li.fichero span:first-child::before { content: "▶ "; color: #1e8449; }
+.lista-grabaciones li.elegido { background: var(--sel-claro); }
+#fuente-accion.iniciar { background: #1e8449; color: #fff; border-color: #145a32; min-width: 110px; }
+#fuente-accion.detener { background: #c0392b; color: #fff; border-color: #922b21; min-width: 110px; }
+button.marcado { background: #bcd6f0; border-color: #5b8fc9; box-shadow: inset 0 1px 3px #0003; }
+dialog#dlg-fuente { width: 640px; }
+#dlg-fuente h3.seccion { margin-top: 26px; }          /* aire entre receptores, UDP y grabaciones */
+#dlg-fuente .fila-botones.seccion { margin-top: 24px; }
+#dlg-fuente .explorador { margin-top: 10px; }
+.lista-grabaciones { list-style: none; margin: 0; padding: 0; height: 240px; overflow: auto; background: #fff; }
+.lista-grabaciones li { padding: 3px 8px; cursor: pointer; display: flex; gap: 10px; font-family: var(--mono); font-size: 12px; }
+.lista-grabaciones li:hover { background: var(--sel); color: #fff; }
+.fin { position: fixed; inset: 0; z-index: 6000; background: #000a; display: flex; align-items: center; justify-content: center; }
+.fin > div { background: #fff; padding: 24px 32px; border-radius: 6px; text-align: center; }
+/* correccion en ppm, a la derecha de la fila de la ganancia */
+.rx-ppm { margin-left: auto; padding-left: 12px; display: inline-flex; align-items: center; gap: 4px; }
+/* misma altura que los botones de opcion de la fila, para que el panel no crezca hacia abajo */
+.rx-ganancia .rx-ppm input[type=number] { width: 46px; height: 16px; padding: 0 2px; box-sizing: border-box; }
+
+/* Reloj de arena mientras la pagina trabaja (app.js ocupado()): una capa transparente sobre toda
+   la ventana. Cambiar el cursor de la pagina (html.ocupado) obligaba a Chrome a recalcular el
+   estilo de todos los elementos, 70 000 con una grabacion grande: el reloj tardaba 0,3-1 s en salir. */
+#reloj { position: fixed; inset: 0; z-index: 100000; cursor: wait; background: transparent; }
+#reloj[hidden] { display: none; }
+/* ventanas modales (estan por encima de #reloj): pocas etiquetas, aqui si vale el selector * */
+dialog.espera, dialog.espera *, dialog.espera::backdrop { cursor: wait !important; }

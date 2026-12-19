@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icono de viewvdl2: avion y ondas de radio (enlace de datos VHF). Dibujo propio, GPL-3.0-or-later. -->
+  <rect width="64" height="64" rx="12" fill="#1f3a5f"/>
+  <g transform="translate(-3 5) scale(0.92)">
+    <path d="M32 7c2 0 3.2 2 3.2 5v14.5L55 38v5.5l-19.8-6V49l6.3 5v3.5L32 55l-9.5 2.5V54l6.3-5V37.5L9 43.5V38l19.8-11.5V12c0-3 1.2-5 3.2-5z" fill="#ffffff"/>
+  </g>
+  <path d="M43 15a8 8 0 0 1 8 8" fill="none" stroke="#6fb1ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M43 7a16 16 0 0 1 16 16" fill="none" stroke="#6fb1ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

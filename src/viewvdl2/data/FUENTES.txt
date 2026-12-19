@@ -1,0 +1,20 @@
+Datos generados el 2026-11-29 a partir de estas fuentes / Data generated on 2026-11-29 from these sources.
+Licencias: DATA_LICENSES.md
+
+Atribuciones / Attribution:
+  Contains information from OpenFlights, made available under the ODbL (LICENSE-ODbL-1.0.txt).
+  Contains information from the Mictronics aircraft database, made available under the ODC
+  Attribution License (LICENSE-ODC-By-1.0.txt).
+
+aeronaves    Mictronics aircraft database (ODC-By 1.0)
+             https://github.com/Mictronics/aircraft-database/raw/main/aircraft_db.zip
+aeropuertos  OurAirports (dominio publico)
+             https://davidmegginson.github.io/ourairports-data/airports.csv
+aerolineas   OpenFlights (ODbL 1.0)
+             https://raw.githubusercontent.com/jpatokal/openflights/master/data/airlines.dat
+mapa         Natural Earth 1:50m (dominio publico)
+             https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+banderas     flag-icons 7.2.3 (MIT)
+             https://registry.npmjs.org/flag-icons/-/flag-icons-7.2.3.tgz
+leaflet      Leaflet 1.9.4 (BSD-2-Clause)
+             https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz

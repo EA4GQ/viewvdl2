@@ -1,0 +1,18 @@
+name: Idea / Propuesta
+description: Suggest an improvement. / Proponga una mejora.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea / Propuesta
+      description: What you would like and why. / Qué le gustaría y para qué.
+    validations:
+      required: true
+  - type: checkboxes
+    id: datos
+    attributes:
+      label: Data / Datos
+      options:
+        - label: This proposal contains no received data. / Esta propuesta no contiene datos recibidos.
+          required: true

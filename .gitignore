@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Grabaciones y registros: NUNCA se publican (contienen comunicaciones reales)
+*.bin
+VDL2_*.json
+VDL2_*.txt
+*.log
+grabaciones/
+files/*
+recordings/
+# ...salvo la demostracion sintetica (aviones, vuelos y mensajes ficticios)
+!files/test.bin
+
+# Configuracion local
+*.local.json
+.env
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store

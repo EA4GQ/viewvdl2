@@ -1,0 +1,48 @@
+name: Bug report / Aviso de fallo
+description: Something does not work as expected. / Algo no funciona como debería.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach received data** (recordings, logs, screenshots or texts with real registrations, flights, messages or positions). Use `files/test.bin` if you can.
+        **No adjunte datos recibidos** (grabaciones, registros, capturas o textos con matrículas, vuelos, mensajes o posiciones reales). Use `files/test.bin` si puede.
+  - type: input
+    id: version
+    attributes:
+      label: viewvdl2 version and installation / Versión de viewvdl2 e instalación
+      description: "`./viewvdl2 --version`; package or git clone / paquete o git clone"
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Linux, computer and browser / Linux, equipo y navegador
+      placeholder: Ubuntu 24.04, PC x86_64, Firefox 140
+    validations:
+      required: true
+  - type: input
+    id: receptor
+    attributes:
+      label: dumpvdl2 version and receiver / Versión de dumpvdl2 y receptor
+      description: Only if it concerns reception. / Solo si tiene que ver con la recepción.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: What happened / Qué ha pasado
+      description: What you did, what you expected and what happened. / Qué hizo, qué esperaba y qué pasó.
+    validations:
+      required: true
+  - type: textarea
+    id: terminal
+    attributes:
+      label: Terminal messages / Mensajes de la terminal
+      description: Remove any received data. / Quite cualquier dato recibido.
+      render: text
+  - type: checkboxes
+    id: datos
+    attributes:
+      label: Data / Datos
+      options:
+        - label: This report contains no received data. / Este aviso no contiene datos recibidos.
+          required: true
