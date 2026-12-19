@@ -2,7 +2,8 @@
 
 **Visor web y analizador de protocolo de VDL Modo 2 (VDL2), el enlace de datos aire-tierra por VHF,
 basado en [dumpvdl2](https://github.com/szpajder/dumpvdl2).** Funciona en Linux, también en una
-Raspberry Pi, y se usa desde un navegador en el mismo equipo o en otro de la red local.
+Raspberry Pi, y se usa desde un navegador en el mismo equipo o en otro de la red local. Se ha
+desarrollado con la ayuda de Claude (Anthropic) como asistente de programación.
 
 *English version: [README.md](README.md).*
 

@@ -2,7 +2,8 @@
 
 **Web viewer and protocol analyser for VDL Mode 2 (VDL2), the VHF air-ground data link, built on
 [dumpvdl2](https://github.com/szpajder/dumpvdl2).** It runs on Linux, including a Raspberry Pi, and
-is used from a web browser on the same computer or another one on the local network.
+is used from a web browser on the same computer or another one on the local network. It was
+developed with the help of Claude (Anthropic) as a programming assistant.
 
 *Versión en español: [LEEME.md](LEEME.md).*
 
