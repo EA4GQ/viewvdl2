@@ -29,11 +29,11 @@ desarrollado con la ayuda de Claude (Anthropic) como asistente de programación.
   con su ficha y mensajes interpretados (ACARS, CPDLC, CM, ADS-C…).
 - Análisis de tramas capa a capa (AVLC, X.25, CLNP, COTP, sesión, presentación, ACSE y
   aplicación) con los octetos de cada campo.
+- Mensajes presentados en un lenguaje claro y comprensible: qué significa cada uno, quién lo envía
+  y en qué sentido (avión→tierra o tierra→avión), en lugar de los campos en bruto del protocolo.
 - Grabación en ficheros `.bin` y reproducción con barra de tiempo.
 - Mapa propio sin Internet; capas opcionales de OpenStreetMap y OpenTopoMap. Interfaz en
   español e inglés.
-- `files/test.bin`: grabación de demostración **sintética** (aviones, vuelos y mensajes
-  ficticios) para probarlo todo sin receptor.
 
 ## Documentación
 

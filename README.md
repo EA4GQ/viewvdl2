@@ -29,10 +29,10 @@ developed with the help of Claude (Anthropic) as a programming assistant.
   card, and decoded messages (ACARS, CPDLC, CM, ADS-C…).
 - Frame analysis layer by layer (AVLC, X.25, CLNP, COTP, session, presentation, ACSE and
   application) with the octets of each field.
+- Messages presented in plain, understandable language: what each one means, who sends it and in
+  which direction (aircraft→ground or ground→aircraft), instead of the raw protocol fields.
 - Recording to `.bin` files and replay with a timeline.
 - Own offline map; optional OpenStreetMap / OpenTopoMap layers. Spanish and English interface.
-- `files/test.bin`: a **synthetic** demonstration recording (fictitious aircraft, flights and
-  messages) to try everything without a receiver.
 
 ## Documentation
 
