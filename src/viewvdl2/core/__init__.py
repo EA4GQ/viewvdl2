@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Nucleo de viewvdl2: sin interfaz y solo con la biblioteca estandar.
 
 Modulos, de mas basico a mas completo:

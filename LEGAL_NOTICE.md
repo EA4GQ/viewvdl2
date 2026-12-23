@@ -14,7 +14,7 @@ ni comparta lo que reciba, tampoco las grabaciones.** **El usuario es el único 
 cumplir con la normativa de su país y del uso del programa.**
 
 **Exención de responsabilidad.** El programa se distribuye «tal cual», sin garantía (GNU GPL v3,
-secciones 15 y 16). Los autores no se hacen responsables del contenido recibido que se publique o
+secciones 15 y 16). El autor no se hace responsable del contenido recibido que se publique o
 comparta, ni de los daños producidos por el uso o la instalación del programa o de los programas de
 terceros necesarios para la recepción. Al usar el programa acepta estas condiciones.
 
@@ -37,7 +37,7 @@ receive, including recordings.** **The user is solely responsible for complying 
 their country and for the use of the program.**
 
 **Disclaimer.** The program is provided "as is", without warranty (GNU GPL v3, sections 15 and 16).
-The authors accept no responsibility for any received content that is published or shared, nor for
+The author accepts no responsibility for any received content that is published or shared, nor for
 any damage caused by the use or installation of the program or of the third-party software needed
 for reception. By using the program you accept these terms.
 

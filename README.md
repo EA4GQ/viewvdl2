@@ -14,7 +14,7 @@ developed with the help of Claude (Anthropic) as a programming assistant.
 > prohibited. **Do not publish or share what you receive, including recordings.** **The user is
 > solely responsible for complying with the laws of their country and for the use of the
 > program.** The program is provided "as is", without warranty (GNU GPL v3, sections 15 and 16).
-> The authors accept no responsibility for any received content that is published or shared, nor
+> The author accepts no responsibility for any received content that is published or shared, nor
 > for any damage caused by the use or installation of the program or of the third-party software
 > needed for reception. By using the program you accept these terms. Full text:
 > [LEGAL_NOTICE.md](LEGAL_NOTICE.md).

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Utilidades: colores ANSI, ajuste de lineas, busqueda en el JSON de dumpvdl2, formatos.
 """
 

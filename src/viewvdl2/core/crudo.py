@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Tramas en bruto: fichero raw:binary de dumpvdl2, octetos, FCS y direcciones AVLC.
 """
 

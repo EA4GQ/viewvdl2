@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Idioma.
 
 * Nucleo (core): los textos se escriben en espanol y se traducen con _tr() usando

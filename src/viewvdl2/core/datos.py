@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Bases de datos de apoyo (data/): aeronaves, aeropuertos y aerolineas.
 """
 

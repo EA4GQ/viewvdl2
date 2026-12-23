@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Punto de entrada: ./viewvdl2 (o python3 -m viewvdl2, o la orden viewvdl2 instalada).
 
 Un unico modo de arranque: ./viewvdl2. El programa abre el navegador con el ultimo idioma, la

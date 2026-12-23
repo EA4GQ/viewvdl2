@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Preferencias del usuario que se recuerdan entre sesiones:
 idioma, vista del mapa (centro y zoom), capa del mapa, tamanos de los paneles, ultimo receptor
 elegido (y si se grababa), ultima carpeta de grabaciones abierta y ubicacion propia en el mapa.

@@ -14,7 +14,7 @@ desarrollado con la ayuda de Claude (Anthropic) como asistente de programación.
 > contenido están restringidas o prohibidas. **No publique ni comparta lo que reciba, tampoco las
 > grabaciones.** **El usuario es el único responsable de cumplir con la normativa de su país y del
 > uso del programa.** El programa se distribuye «tal cual», sin garantía (GNU GPL v3, secciones 15
-> y 16). Los autores no se hacen responsables del contenido recibido que se publique o comparta,
+> y 16). El autor no se hace responsable del contenido recibido que se publique o comparta,
 > ni de los daños producidos por el uso o la instalación del programa o de los programas de
 > terceros necesarios para la recepción. Al usar el programa acepta estas condiciones. Texto
 > completo: [LEGAL_NOTICE.md](LEGAL_NOTICE.md).

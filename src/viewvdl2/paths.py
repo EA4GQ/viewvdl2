@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 The viewvdl2 authors (see AUTHORS)
+# Copyright (C) 2026 The viewvdl2 author (see AUTHOR)
 """Rutas del programa y del usuario (configuracion y grabaciones fuera de la carpeta del codigo)."""
 
 from __future__ import annotations
